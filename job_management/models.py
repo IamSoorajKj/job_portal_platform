@@ -1,5 +1,5 @@
 from django.db import models
-from accounts.models import EmployerProfile
+from accounts.models import User
 
 
 class Job(models.Model):
@@ -11,7 +11,7 @@ class Job(models.Model):
     ]
 
     employer = models.ForeignKey(
-        EmployerProfile,
+        User,
         on_delete=models.CASCADE,
         related_name='jobs'
     )

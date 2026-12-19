@@ -20,6 +20,8 @@ from django.urls import path
 from accounts.views import EmployerCreateView,EmployerProfileRetrieveUpdateView
 from rest_framework.authtoken.views import ObtainAuthToken
 
+from job_management.views import JobListCreateView,JobRetrieveUpdateDeleteView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -29,4 +31,8 @@ urlpatterns = [
     #employer register,profile
     path('employer/register/',EmployerCreateView.as_view()),
     path('employer/profile/',EmployerProfileRetrieveUpdateView.as_view()),
+
+    #job 
+    path('jobs/',JobListCreateView.as_view()),
+    path('job/<int:pk>/',JobRetrieveUpdateDeleteView.as_view()),
 ]
